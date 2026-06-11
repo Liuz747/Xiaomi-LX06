@@ -1,0 +1,17 @@
+services:
+  open-xiaoai-bridge:
+    image: ghcr.nju.edu.cn/coderzc/open-xiaoai-bridge:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - LOGLEVEL=INFO
+      - API_SERVER_ENABLE=1
+      - API_SERVER_HOST=0.0.0.0
+      - OPENCLAW_ENABLE=1
+      - OPEN_XIAOAI_TOKEN=${OPEN_XIAOAI_TOKEN}
+    volumes:
+      - ./config.py:/app/config.py
+      - ./models:/app/core/models
+      - ./openclaw:/app/openclaw
+    stdin_open: true
+    tty: true
